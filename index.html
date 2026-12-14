@@ -604,6 +604,7 @@ html.lang-wait body{visibility:hidden}
     <nav aria-label="Principal"><ul>
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#automatizaciones">Automatizaciones</a></li>
+      <li><a href="#demo">Demo</a></li>
       <li><a href="#casos">Casos</a></li>
       <li class="lang"><button type="button" data-set-lang="en" aria-label="View in English">EN</button></li>
       <li><a class="cta" href="#agenda">Hablemos</a></li>
@@ -618,7 +619,7 @@ html.lang-wait body{visibility:hidden}
         <p class="label">Tu socio en inteligencia artificial</p>
         <h1 style="margin-top:22px">Tu empresa, más simple.</h1>
         <p class="sub">Somos tu socio estratégico: armamos los bots, las automatizaciones y los sistemas que tu empresa necesita, y nos ocupamos de que funcionen. Vos te enfocás en hacerla crecer.</p>
-        <div class="btns"><a class="btn solid" href="#agenda">Agendar una llamada</a><a class="btn ghost" href="#automatizaciones">Ver cómo funciona</a></div>
+        <div class="btns"><a class="btn solid" href="#agenda">Agendar una llamada</a><a class="btn ghost" data-demo href="#demo">Probar la demo</a></div>
       </div>
       <div class="mark" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#awi"/></svg><span class="mark-tag">CONSTRUIR · CREAR · JUGAR</span></div>
     </section>
@@ -677,6 +678,18 @@ html.lang-wait body{visibility:hidden}
     </div>
   </section>
 
+
+  <div class="wrap">
+    <section class="block" id="demo">
+      <div class="head"><p class="label">Demo en vivo</p><h2>Probá nuestra plataforma de atención con IA.</h2></div>
+      <div class="steps three">
+        <div class="step"><span class="n">01</span><h3>Una sola bandeja</h3><p>Todas las conversaciones de todos los canales en un mismo lugar, para todo el equipo.</p></div>
+        <div class="step"><span class="n">02</span><h3>Un asistente con IA</h3><p>Responde las preguntas frecuentes en segundos y sugiere respuestas a tus asesores.</p></div>
+        <div class="step"><span class="n">03</span><h3>Personas cuando importa</h3><p>Cuando un caso necesita una persona, la conversación llega al asesor indicado con todo el contexto.</p></div>
+      </div>
+      <div class="cta-row"><p>Mirala funcionando, sin registrarte.<span>Una demo pública con conversaciones de ejemplo, lista para adaptar a tu empresa.</span></p><a class="btn solid" data-demo href="#agenda">Probar la demo</a></div>
+    </section>
+  </div>
 
   <div class="wrap">
     <section class="block" id="casos">
@@ -804,7 +817,7 @@ html.lang-wait body{visibility:hidden}
 <script>
 /* PUBLIC DEMO: paste the demo's address here, e.g. 'https://demo.awilabz.com'.
    While it is empty, every "Try the demo" button points to the booking section. */
-const DEMO_URL = '';
+const DEMO_URL = 'https://demo.awilabz.com';
 if (DEMO_URL) document.querySelectorAll('[data-demo]').forEach(a => { a.href = DEMO_URL; a.target = '_blank'; a.rel = 'noopener'; });
 /* Public site with no demo address yet: hide the demo until there is one. Local previews still show it. */
 else if (/(^|\.)awilabz\.com$/.test(location.hostname)) document.querySelectorAll('#demo, [data-demo], a[href="#demo"]').forEach(e => (e.closest('nav li') || e).remove());
