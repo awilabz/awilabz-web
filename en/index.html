@@ -559,7 +559,7 @@ header.nav.hide{transform:translateY(-100%)}
           <p class="alt">Prefer to write? Email us at <a href="mailto:contacto@awilabz.com">contacto@awilabz.com</a>.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;min-width:0"><div class="cal">
-          <div class="book" id="book">
+          <div class="book" id="bookcard">
             <div class="bk-top"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#awi"/></svg><span>Awilabz</span></div>
             <h3>Call with Awilabz</h3>
             <dl>
@@ -589,7 +589,7 @@ header.nav.hide{transform:translateY(-100%)}
 const DEMO_URL = '';
 if (DEMO_URL) document.querySelectorAll('[data-demo]').forEach(a => { a.href = DEMO_URL; a.target = '_blank'; a.rel = 'noopener'; });
 /* Public site with no demo address yet: hide the demo until there is one. Local previews still show it. */
-else if (/(^|\.)awilabz\.com$/.test(location.hostname)) document.querySelectorAll('#demo, [data-demo], a[href="#demo"]').forEach(e => e.remove());
+else if (/(^|\.)awilabz\.com$/.test(location.hostname)) document.querySelectorAll('#demo, [data-demo], a[href="#demo"]').forEach(e => (e.closest('nav li') || e).remove());
 
 (() => {
   const flows = {
@@ -642,7 +642,7 @@ else if (/(^|\.)awilabz\.com$/.test(location.hostname)) document.querySelectorAl
 /* Booking: inline Calendly only on the real site; the claude.ai preview blocks other sites' frames */
 (() => {
   const host = location.hostname, live = /(^|\.)awilabz\.com$/.test(host) || host === 'localhost' || host === '127.0.0.1';
-  const f = document.getElementById('cal-frame'), book = document.getElementById('book');
+  const f = document.getElementById('cal-frame'), book = document.getElementById('bookcard');
   if (live && f) { f.src = f.dataset.src; f.hidden = false; book.hidden = true; return; }
   const days = document.getElementById('days'); if (!days) return;
   const fmt = new Intl.DateTimeFormat('en-US', { weekday: 'short' }); const d = new Date(); let n = 0;
