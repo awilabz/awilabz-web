@@ -342,14 +342,6 @@ header.nav.hide{transform:translateY(-100%)}
 .wins h4{font-size:18px;letter-spacing:-.015em}
 .wins p{font-size:15px;color:var(--soft);line-height:1.5}
 
-/* Floating WhatsApp button */
-.wa{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:0;height:56px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;box-shadow:0 12px 30px -12px rgba(42,39,36,.55);transition:gap .4s cubic-bezier(.2,.8,.2,1),padding .4s cubic-bezier(.2,.8,.2,1),transform .4s}
-.wa svg{width:24px;height:24px;flex:none}
-.wa span{max-width:0;overflow:hidden;white-space:nowrap;font-size:15px;font-weight:500;transition:max-width .5s cubic-bezier(.2,.8,.2,1)}
-.wa:hover,.wa:focus-visible{gap:10px;padding:0 22px}
-.wa:hover span,.wa:focus-visible span{max-width:220px}
-.wa:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media (max-width:640px){.wa{height:52px;padding:0 14px}}
 
 .year.solo{margin-top:0;border-top:0;padding-top:0}
 .big4{display:flex;flex-direction:column;gap:8px}
@@ -402,7 +394,6 @@ header.nav.hide{transform:translateY(-100%)}
 <div class="loader" id="loader" aria-hidden="true"><div class="lmark"><svg viewBox="0 0 48 48"><use href="#awi"/></svg><span class="lcount" id="lcount">000</span></div></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
-<a class="wa" id="wa" href="https://wa.me/5491178291987?text=Hola%20Awilabz%2C%20quiero%20consultar%20por%20un%20proyecto." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9 8.6c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.2-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.4.8-.6.4-1.4.6-2.2.4-2.6-.7-4.6-2.7-5.3-5.3-.2-.8 0-1.6.4-2.2z" fill="currentColor" stroke="none"/></svg><span>Escribinos por WhatsApp</span></a>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Awilabz, inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#awi"/></svg><span>awilabz</span></a>
@@ -552,7 +543,7 @@ header.nav.hide{transform:translateY(-100%)}
             <li><i></i>Te mostramos qué se puede automatizar.</li>
             <li><i></i>Te decimos con honestidad si podemos ayudarte.</li>
           </ul>
-          <p class="alt">¿Preferís escribirnos? <a href="https://wa.me/5491178291987" target="_blank" rel="noopener">Mandanos un WhatsApp</a> o a <a href="mailto:contacto@awilabz.com">contacto@awilabz.com</a>.</p>
+          <p class="alt">¿Preferís escribirnos? Mandanos un mail a <a href="mailto:contacto@awilabz.com">contacto@awilabz.com</a>.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;min-width:0"><div class="cal">
           <div class="book" id="book">
