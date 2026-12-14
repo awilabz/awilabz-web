@@ -190,7 +190,7 @@ form.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 form.f button{grid-column:1/-1;justify-self:start;font:inherit;font-size:15px;font-weight:500;padding:14px 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
 .f-msg{grid-column:1/-1;font-size:14px;color:var(--soft);min-height:1.4em}
 
-footer{padding-block:32px 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--hair);padding-block:32px 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
 footer .logo{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.mark .dot-el{animation:none}html{scroll-behavior:auto}}
 
@@ -284,10 +284,6 @@ header.nav.hide{transform:translateY(-100%)}
 .period img,.bar img{will-change:clip-path}
 
 /* Giant wordmark */
-.giant{overflow:hidden;margin-inline:-24px;padding-inline:24px;border-top:1px solid var(--hair)}
-.giant .gw{display:flex;justify-content:center;align-items:flex-end;gap:2.4vw;padding-block:5vw 2vw}
-.giant svg{width:15vw;height:15vw;flex:none;color:var(--ink);--dot:var(--taupe)}
-.giant span{font-size:21vw;font-weight:500;letter-spacing:-.055em;line-height:.78;white-space:nowrap}
 
 @media (prefers-reduced-motion:reduce){.loader{display:none}.marquee .track{transform:none!important}.cursor{display:none}}
 
@@ -593,7 +589,6 @@ html.lang-wait body{visibility:hidden}
     </div>
   </section>
 
-  <div class="giant" aria-hidden="true"><div class="gw" id="giant"><svg viewBox="0 0 48 48"><use href="#awi"/></svg><span>awilabz</span></div></div>
   <div class="wrap">
     <footer><a class="logo" href="#top" aria-label="Awilabz, back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#awi"/></svg><span>awilabz</span></a><span>Build. Create. Play. — Architecture for the next era.</span><span>© 2026</span></footer>
   </div>
@@ -774,7 +769,6 @@ html.lang-wait body{visibility:hidden}
     </div>
   </section>
 
-  <div class="giant" aria-hidden="true"><div class="gw" id="giant"><svg viewBox="0 0 48 48"><use href="#awi"/></svg><span>awilabz</span></div></div>
   <div class="wrap">
     <footer><a class="logo" href="#top" aria-label="Awilabz, volver arriba"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#awi"/></svg><span>awilabz</span></a><span>Construir. Crear. Jugar. — Arquitectura para la próxima era.</span><span>© 2026</span></footer>
   </div>
@@ -1006,9 +1000,6 @@ else if (/(^|\.)awilabz\.com$/.test(location.hostname)) document.querySelectorAl
   gsap.utils.toArray('.period, .bar').forEach(el => gsap.from(el, { y: 40, opacity: 0, duration: 1.2, ease: E, scrollTrigger: { trigger: el, start: 'top 88%' } }));
   gsap.utils.toArray('.period img, .bar img').forEach(img => gsap.fromTo(img, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.4, ease: 'power4.inOut', scrollTrigger: { trigger: img, start: 'top 90%' } }));
   gsap.utils.toArray('.bar .fill').forEach(f => gsap.from(f, { width: 0, duration: 1.8, ease: 'power3.inOut', scrollTrigger: { trigger: f, start: 'top 90%' } }));
-
-  /* Giant wordmark rises at the end */
-  gsap.from('#giant', { yPercent: 60, ease: 'none', scrollTrigger: { trigger: '.giant', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
   /* Magnetic buttons */
   if (fine) document.querySelectorAll('.btn, nav .cta, form.f button').forEach(b => {
