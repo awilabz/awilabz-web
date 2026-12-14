@@ -1,17 +1,29 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* Idioma: ?lang= , después lo que la persona eligió, después el idioma del navegador. */
+(() => {
+  const asked = new URLSearchParams(location.search).get('lang');
+  let saved; try { saved = localStorage.getItem('awi-lang'); } catch (e) {}
+  const valid = v => v === 'es' || v === 'en';
+  const lang = valid(asked) ? asked : valid(saved) ? saved : /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+  window.AWI_LANG = lang;
+  document.documentElement.lang = lang;
+  if (lang === 'es') document.documentElement.classList.add('lang-wait');
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Creamos bots, automatizaciones y sistemas de inteligencia artificial a medida para empresas. Somos tu socio estratégico: lo armamos y nos ocupamos de que funcione.">
-<meta property="og:title" content="Awilabz · Tu empresa, más simple.">
-<meta property="og:description" content="Creamos bots, automatizaciones y sistemas de inteligencia artificial a medida para empresas. Somos tu socio estratégico: lo armamos y nos ocupamos de que funcione.">
+<meta name="description" content="We build custom AI systems, agents and automations for businesses. Your strategic partner: we build it, and we make sure it keeps working.">
+<meta property="og:title" content="Awilabz · Your business, simpler.">
+<meta property="og:description" content="We build custom AI systems, agents and automations for businesses. Your strategic partner: we build it, and we make sure it keeps working.">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_AR">
+<meta property="og:locale" content="en_US">
 <meta name="theme-color" content="#EAE6DF">
-<title>Awilabz · Tu socio en inteligencia artificial</title>
+<title>Awilabz · Your AI partner</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%232A2724%22/%3E%3Cg%20transform%3D%22translate%284.5%2C1.5%29%20scale%28.82%29%22%20fill%3D%22%23EAE6DF%22%3E%3Cpolygon%20points%3D%222.5%2C42%207.5%2C42%2014.5%2C16%209.5%2C16%22/%3E%3Cpolygon%20points%3D%229.5%2C16%2014.5%2C16%2021.5%2C42%2016.5%2C42%22/%3E%3Cpolygon%20points%3D%2216.5%2C42%2021.5%2C42%2028.5%2C16%2023.5%2C16%22/%3E%3Cpolygon%20points%3D%2223.5%2C16%2028.5%2C16%2035.5%2C42%2030.5%2C42%22/%3E%3Cpolygon%20points%3D%2230.5%2C42%2035.5%2C42%2042.5%2C16%2037.5%2C16%22/%3E%3Cpolygon%20points%3D%2238.17%2C13.5%2043.17%2C13.5%2044.52%2C8.5%2039.52%2C8.5%22%20fill%3D%22%23A8A398%22/%3E%3C/g%3E%3C/svg%3E">
-<!-- Idioma: español. v4: Manual de Marca v1.0 + capa de animación premium (GSAP + ScrollTrigger). Lenis se probó y se sacó: trababa la rueda dentro de iframes aislados. -->
+<!-- Language: English (global). Demo link: set DEMO_URL in the first <script> below. v4: Manual de Marca v1.0 + capa de animación premium (GSAP + ScrollTrigger). Lenis se probó y se sacó: trababa la rueda dentro de iframes aislados. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
 <style>
@@ -273,7 +285,7 @@ header.nav.hide{transform:translateY(-100%)}
 
 /* Giant wordmark */
 .giant{overflow:hidden;margin-inline:-24px;padding-inline:24px;border-top:1px solid var(--hair)}
-.giant .gw{display:flex;align-items:flex-end;gap:2.4vw;padding-block:5vw 2vw}
+.giant .gw{display:flex;justify-content:center;align-items:flex-end;gap:2.4vw;padding-block:5vw 2vw}
 .giant svg{width:15vw;height:15vw;flex:none;color:var(--ink);--dot:var(--taupe)}
 .giant span{font-size:21vw;font-weight:500;letter-spacing:-.055em;line-height:.78;white-space:nowrap}
 
@@ -385,11 +397,208 @@ header.nav.hide{transform:translateY(-100%)}
 .story .st.dark .sn{border-color:var(--night-hair);color:var(--night-soft)}
 .story .st.dark p{color:var(--night-soft)}
 .story .st.dark b{font-weight:500;color:var(--night-ink)}
+/* Demo section: three points in a row */
+.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:880px){.steps.three{grid-template-columns:1fr}}
+/* Botón de idioma */
+nav li.lang button{font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--hair);border-radius:999px;padding:7px 13px}
+nav li.lang button:hover{background:var(--bone)}
+@media (max-width:860px){nav ul li.lang{display:list-item}}
+html.lang-wait body{visibility:hidden}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="awi" viewBox="0 0 48 48"><g transform="translate(0.5,-1)"><mask id="awi-m" maskUnits="userSpaceOnUse" x="-5" y="0" width="60" height="50"><rect x="-5" y="0" width="60" height="50" fill="#FFFFFF"/><g fill="#000000" stroke="#000000" stroke-width="2.4" stroke-linejoin="round"><polygon points="2.5,42 7.5,42 14.5,16 9.5,16"/><polygon points="9.5,16 14.5,16 21.5,42 16.5,42"/><polygon points="30.5,42 35.5,42 42.5,16 37.5,16"/></g></mask><g fill="currentColor" mask="url(#awi-m)"><polygon points="16.5,42 21.5,42 28.5,16 23.5,16"/><polygon points="23.5,16 28.5,16 35.5,42 30.5,42"/></g><g fill="currentColor"><polygon points="2.5,42 7.5,42 14.5,16 9.5,16"/><polygon points="9.5,16 14.5,16 21.5,42 16.5,42"/><polygon points="30.5,42 35.5,42 42.5,16 37.5,16"/></g><polygon class="dot-el" points="38.17,13.5 43.17,13.5 44.52,8.5 39.52,8.5" style="fill:var(--dot,#8C8678)"/></g></symbol></defs></svg>
+<div class="loader" id="loader" aria-hidden="true"><div class="lmark"><svg viewBox="0 0 48 48"><use href="#awi"/></svg><span class="lcount" id="lcount">000</span></div></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Awilabz, home"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#awi"/></svg><span>awilabz</span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#automations">Automations</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#cases">Work</a></li>
+      <li class="lang"><button type="button" data-set-lang="es" aria-label="Ver en español">ES</button></li>
+      <li><a class="cta" href="#book">Let's talk</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="label">Your AI partner</p>
+        <h1 style="margin-top:22px">Your business, simpler.</h1>
+        <p class="sub">We are your strategic partner: we build the AI agents, automations and systems your business needs, and we make sure they keep working. You focus on growing it.</p>
+        <div class="btns"><a class="btn solid" href="#book">Book a call</a><a class="btn ghost" data-demo href="#demo">Try the demo</a></div>
+      </div>
+      <div class="mark" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#awi"/></svg><span class="mark-tag">BUILD · CREATE · PLAY</span></div>
+    </section>
+
+    <div class="tools">
+      <span class="label">We integrate with</span>
+      <ul class="logos"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="nm">WhatsApp</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span class="nm">Instagram</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg><span class="nm">Meta Ads</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z"/></svg><span class="nm">Google Ads</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"/></svg><span class="nm">Shopify</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></svg><span class="nm">Stripe</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm.642 4.1335c.9554 0 1.7296.776 1.7296 1.7332v9.0667h1.6c1.614 0 2.9275-1.3156 2.9275-2.933 0-1.6173-1.3136-2.9333-2.9276-2.9333h-.6654V7.3334h.6654c2.5722 0 4.6577 2.0897 4.6577 4.667 0 2.5774-2.0855 4.6666-4.6577 4.6666H12.642zM7.9837 7.333h3.3291v12.533c-.9555 0-1.73-.7759-1.73-1.7332V9.0662H7.9837c-1.6146 0-2.9277 1.316-2.9277 2.9334 0 1.6175 1.3131 2.9333 2.9277 2.9333h.6654v1.7332h-.6654c-2.5725 0-4.6577-2.0892-4.6577-4.6665 0-2.5771 2.0852-4.6666 4.6577-4.6666Z"/></svg><span class="nm">QuickBooks</span></li><li class="wmli"><svg class="wm" viewBox="0 0 172 38" role="img" aria-label="GoHighLevel"><path d="M172 8.98052V30.0788H167.882V8.98052H172Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M73.862 13.7373C75.078 13.7373 76.1461 13.9784 77.068 14.4622C77.99 14.9274 78.7141 15.5368 79.2438 16.2906V13.9971H83.3908V30.1925C83.3908 31.6831 83.0863 33.0072 82.4792 34.1684C81.872 35.3483 80.9604 36.2769 79.7444 36.9543C78.5283 37.6503 77.0577 38 75.3326 38C73.0192 38 71.1168 37.4669 69.6273 36.4042C68.1567 35.3398 67.3242 33.8883 67.1282 32.0498H71.2166C71.4316 32.7848 71.8926 33.3654 72.5995 33.7915C73.3253 34.2363 74.1974 34.4587 75.2173 34.4587C76.4127 34.4587 77.3828 34.1005 78.1293 33.3841C78.874 32.6881 79.2473 31.6237 79.2473 30.1908V27.6953C78.7175 28.4491 77.9831 29.0789 77.0422 29.5814C76.1203 30.0839 75.0625 30.3368 73.8671 30.3368C72.4946 30.3368 71.2407 29.9888 70.1038 29.2911C68.9668 28.5951 68.0656 27.6172 67.3982 26.3593C66.7515 25.0826 66.4281 23.621 66.4281 21.976C66.4281 20.331 66.7515 18.9083 67.3982 17.6521C68.0638 16.3941 68.9565 15.4265 70.0745 14.7491C71.2114 14.0717 72.4756 13.7339 73.8671 13.7339L73.862 13.7373ZM78.6556 19.5127C79.0478 20.2087 79.2438 21.0508 79.2438 22.0371C79.2438 23.0234 79.0478 23.8756 78.6556 24.592C78.2634 25.2881 77.7337 25.8296 77.068 26.2167C76.4024 26.5851 75.6852 26.7684 74.9215 26.7684C74.1578 26.7684 73.4715 26.5749 72.8042 26.1878C72.1574 25.8007 71.6277 25.249 71.2166 24.5326C70.8244 23.7975 70.6284 22.9453 70.6284 21.9794C70.6284 21.0134 70.8244 20.1799 71.2166 19.4838C71.6277 18.7674 72.1574 18.2259 72.8042 17.8592C73.4509 17.4908 74.1561 17.3075 74.9215 17.3075C75.6869 17.3075 76.4024 17.501 77.068 17.888C77.7354 18.2564 78.2634 18.798 78.6556 19.5127Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M64.1629 13.9987V30.0788H60.0469V13.9987H64.1629Z" fill="currentColor"/> <path d="M98.4941 14.5793C97.5326 14.0378 96.4352 13.7662 95.2003 13.7662C94.1218 13.7662 93.1414 13.9699 92.2591 14.3756C91.3767 14.7627 90.6715 15.3042 90.1418 16.0003V8.97882H86.0241V30.0771H90.1418V21.195C90.1418 19.9184 90.4651 18.9406 91.1118 18.2632C91.7792 17.5672 92.6805 17.2175 93.8174 17.2175C94.9543 17.2175 95.8178 17.5655 96.4645 18.2632C97.1112 18.9406 97.4346 19.9184 97.4346 21.195V30.0771H101.552V20.645C101.552 19.1935 101.277 17.956 100.728 16.9306C100.199 15.8865 99.4538 15.1022 98.4941 14.5793Z" fill="currentColor"/> <path d="M117.562 26.3016H108.611V8.98052H104.247V30.0788H117.562V26.3016Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M134.119 21.6908C134.119 22.2714 134.079 22.7942 134.002 23.2577H122.092C122.191 24.4189 122.602 25.3288 123.327 25.9858C124.053 26.6445 124.944 26.9721 126.004 26.9721C127.533 26.9721 128.622 26.3236 129.268 25.0283H133.709C133.24 26.5766 132.337 27.8532 131.004 28.8599C129.671 29.8462 128.033 30.3402 126.093 30.3402C124.525 30.3402 123.112 30.0024 121.859 29.3251C120.624 28.629 119.654 27.6512 118.947 26.3932C118.26 25.1353 117.918 23.6838 117.918 22.0388C117.918 20.3938 118.26 18.9134 118.947 17.6555C119.633 16.3975 120.593 15.4299 121.828 14.7525C123.063 14.0751 124.483 13.7373 126.091 13.7373C127.7 13.7373 129.022 14.0667 130.238 14.7236C131.473 15.3823 132.425 16.3194 133.09 17.5383C133.776 18.7386 134.119 20.1238 134.119 21.6908ZM128.708 18.0323C129.452 18.652 129.834 19.4838 129.855 20.5279H122.12C122.277 19.4448 122.698 18.6028 123.384 18.0035C124.089 17.3838 124.953 17.0749 125.973 17.0749C127.051 17.0749 127.963 17.394 128.708 18.0323Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M166.188 21.6908C166.188 22.2714 166.149 22.7942 166.071 23.2577H154.162C154.26 24.4189 154.671 25.3288 155.397 25.9858C156.123 26.6445 157.014 26.9721 158.073 26.9721C159.602 26.9721 160.691 26.3236 161.338 25.0283H165.779C165.307 26.5766 164.406 27.8532 163.073 28.8599C161.74 29.8462 160.103 30.3402 158.163 30.3402C156.594 30.3402 155.184 30.0024 153.928 29.3251C152.693 28.629 151.723 27.6512 151.016 26.3932C150.33 25.1353 149.987 23.6838 149.987 22.0388C149.987 20.3938 150.33 18.9134 151.016 17.6555C151.702 16.3975 152.662 15.4299 153.899 14.7525C155.134 14.0751 156.554 13.7373 158.163 13.7373C159.771 13.7373 161.093 14.0667 162.31 14.7236C163.544 15.3823 164.496 16.3194 165.161 17.5383C165.848 18.7386 166.19 20.1221 166.19 21.6891L166.188 21.6908ZM160.777 18.0323C161.522 18.652 161.904 19.4838 161.924 20.5279H154.191C154.348 19.4448 154.769 18.6028 155.455 18.0035C156.161 17.3838 157.024 17.0749 158.044 17.0749C159.122 17.0749 160.034 17.394 160.779 18.0323H160.777Z" fill="currentColor"/> <path d="M57.3379 8.98052V30.0754H52.9743V21.6874H44.4087V30.0754H40.045V8.98052H44.4087V17.72H52.9743V8.98052H57.3379Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M60.3789 11.5134C60.8553 11.9463 61.4453 12.1619 62.1505 12.1619C62.8557 12.1619 63.4353 11.9463 63.8928 11.5134C64.3693 11.0618 64.6066 10.5084 64.6066 9.84971C64.6066 9.19103 64.3693 8.64609 63.8928 8.21489C63.4353 7.76331 62.8557 7.53753 62.1505 7.53753C61.4453 7.53753 60.8553 7.76331 60.3789 8.21489C59.9214 8.64778 59.6926 9.19273 59.6926 9.84971C59.6926 10.5067 59.9214 11.0618 60.3789 11.5134Z" fill="currentColor"/> <path d="M29.6459 0L21.8371 7.70729H27.0573V30.0754H32.2345V12.0312L27.293 7.72427H32.2345V7.70729H37.4564L29.6459 0Z" fill="currentColor"/> <path d="M32.2345 7.72427H27.293L32.2345 12.0312V7.72427Z" fill="currentColor"/> <path d="M15.6193 7.70729L7.8088 0L0 7.70729H5.2202V30.0482H10.3991V12.004L5.45756 7.69711H10.3991V7.70729H15.6193Z" fill="currentColor"/> <path d="M10.3991 7.69711H5.45756L10.3991 12.004V7.69711Z" fill="currentColor"/> <path d="M26.543 18.4805L18.7342 10.7732L10.9237 18.4805H16.1456V30.0754H21.3228V22.7874L16.3813 18.4805H21.3228H26.543Z" fill="currentColor"/> <path d="M21.3228 18.4805H16.3813L21.3228 22.7874V18.4805Z" fill="currentColor"/> <path d="M146.207 13.9987L142.089 26.3338L137.972 13.9987H133.56L139.559 30.0788H144.557L150.586 13.9987H146.207Z" fill="currentColor"/></svg></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg><span class="nm">n8n</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg><span class="nm">Google Workspace</span></li></ul>
+    </div>
+
+    <div class="marquee" aria-hidden="true"><div class="track" id="mq"><span>Build <i></i> Create <i></i> Play <i></i> <em>Architecture for the next era</em> <i></i></span><span>Build <i></i> Create <i></i> Play <i></i> <em>Architecture for the next era</em> <i></i></span></div></div>
+
+    <section class="block" id="services">
+      <div class="head"><p class="label">Services</p><h2>AI that actually does the work in your business.</h2></div>
+      <div class="svcs">
+        <div class="svc"><span class="n">01 · IA</span><h3>AI implementation</h3>
+          <p class="what">We bring AI into your everyday processes and tools, so your team gets more done with what it already has.</p>
+          <div class="ex"><span>Internal assistants</span><span>Document analysis</span><span>AI connected to your data</span><span>Multi-agent systems</span></div></div>
+        <div class="svc"><span class="n">02 · AGENTS</span><h3>AI agents</h3>
+          <p class="what">Agents that answer, help and sell on WhatsApp, Instagram or your website, around the clock, and hand off to a person when it matters.</p>
+          <div class="ex"><span>Customer service</span><span>Sales and inquiries</span><span>Appointments and bookings</span><span>Order tracking</span></div></div>
+        <div class="svc"><span class="n">03 · AUTOMATION</span><h3>Automation</h3>
+          <p class="what">We connect your systems and remove the repetitive work: what is copied, pasted and checked by hand today just happens.</p>
+          <div class="ex"><span>Data entry</span><span>Automated reports</span><span>System integration</span><span>Approval workflows</span></div></div>
+        <div class="svc"><span class="n">04 · SOFTWARE</span><h3>Custom software</h3>
+          <p class="what">When no off-the-shelf tool fits, we build it: internal systems, dashboards and apps made for the way your business works.</p>
+          <div class="ex"><span>Internal systems</span><span>Management dashboards</span><span>Web apps</span><span>Custom integrations</span></div></div>
+        <div class="svc wide"><span class="n">05 · MARKETING</span><h3>Marketing</h3>
+          <p class="what">Campaigns that bring real conversations, not cheap clicks. We combine ads, content and automation so every inquiry gets an answer and turns into a sale.</p>
+          <div class="ex"><span>Meta Ads and Google Ads</span><span>Content production</span><span>Measurement and attribution</span><span>WhatsApp as a sales channel</span><span>Automated reports</span></div></div>
+      </div>
+    
+      <div class="cta-row"><p>Not sure where to start?<span>In a 30-minute call we tell you what to do first.</span></p><a class="btn solid" href="#book">Book a call</a></div>
+    </section>
+  </div>
+
+  <section class="auto bleed" id="automations">
+    <div class="wrap">
+      <div class="head"><p class="label">Automations</p><h2>What you do by hand today, just happens.</h2></div>
+      <div class="tabs" role="tablist" aria-label="Automation examples">
+        <button role="tab" id="t-ventas" aria-selected="true">Sales</button>
+        <button role="tab" id="t-atencion" aria-selected="false">Customer service</button>
+        <button role="tab" id="t-admin" aria-selected="false">Back office</button>
+        <button role="tab" id="t-ops" aria-selected="false">Operations</button>
+      </div>
+      <div class="flow" role="tabpanel" aria-live="polite">
+        <div class="wire" aria-hidden="true"><span class="pulse" id="pulse"></span></div>
+        <div class="nodes" id="nodes"></div>
+        <div class="flow-foot"><span id="flow-before"></span><span id="flow-after"></span></div>
+      </div>
+      <div class="auto-list">
+        <div><h4>Works with what you already use</h4><p>No need to switch systems. We connect the tools your team already knows.</p></div>
+        <div><h4>People stay in charge</h4><p>Automation does the repetitive work and flags anything that needs a human decision.</p></div>
+        <div><h4>Measurable from month one</h4><p>Every automation has a clear goal, like hours saved or response time, and we track it together.</p></div>
+      </div>
+      <div class="cta-row dark"><p>Which task would you like to stop doing by hand?<span>Tell us, and we will show you how to automate it.</span></p><a class="btn light" href="#book">Book a call</a></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="demo">
+      <div class="head"><p class="label">Live demo</p><h2>Try our AI customer service platform.</h2></div>
+      <div class="steps three">
+        <div class="step"><span class="n">01</span><h3>One shared inbox</h3><p>Every conversation from every channel in one place, for the whole team.</p></div>
+        <div class="step"><span class="n">02</span><h3>An AI assistant</h3><p>It answers common questions in seconds and suggests replies to your agents.</p></div>
+        <div class="step"><span class="n">03</span><h3>People when it matters</h3><p>When a case needs a person, the conversation goes to the right agent with full context.</p></div>
+      </div>
+      <div class="cta-row"><p>See it working, no sign-up needed.<span>A public demo with sample conversations. Built to be set up for your business.</span></p><a class="btn solid" data-demo href="#book">Try the demo</a></div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="block" id="cases">
+      <div class="head"><p class="label">Work</p><h2>What we have already built.</h2></div>
+      <div class="case2 first" id="case-sales-system">
+        <div class="c2head"><p class="label">Case · In-house sales system</p><h3 class="big">We built them their own sales system. Now they save $500 a month.</h3></div>
+        <div class="story">
+          <div class="st"><span class="sn">1</span><span class="label">The problem</span><h4>They paid for every seat.</h4><p>A company with several sales reps served its customers on a paid platform. Every new rep was another monthly fee, and any change depended on the vendor.</p></div>
+          <div class="st"><span class="sn">2</span><span class="label">What we did</span><h4>A system made for them.</h4><p>We built their own system: every rep works from one place, AI helps them reply, and every sale is recorded.</p></div>
+          <div class="st dark"><span class="sn">3</span><span class="label">The result</span><h4><b class="count" data-to="500" data-pre="$">$500</b> less per month.</h4><p>That is $6,000 a year. And they can add reps without paying more, change what they need whenever they want, and see where every sale comes from.</p></div>
+        </div>
+      </div>
+
+      <div class="case2" id="case-waymed">
+        <div class="c2head"><p class="label">Case · Waymed</p><h3 class="big">Four times the revenue in 9 months as in the whole previous year.</h3></div>
+      <p class="lede">We replaced the online store's cold contact form with a WhatsApp conversation, with instant replies and follow-up. The results show across the year.</p>
+      <div class="year solo">
+        <div class="big4"><b class="count" data-to="4" data-pre="">4</b><span>times the revenue</span><span class="s">First 9 months of 2026 compared with the whole previous year, in local currency. From the store's sales dashboard.</span></div>
+        <div class="bars">
+          <div class="bar past"><div class="lab"><b>Whole previous year</b><span>68 sales · 1.25% conversion</span></div><div class="track"><div class="fill" style="width:24.3%"></div></div></div>
+          <div class="bar"><div class="lab"><b>2026, first 9 months</b><span>287 sales · 2.53% conversion</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+        </div>
+      </div>
+      <p class="src">Source: the store's sales dashboard (previous year and current year, captured on September 13) and Meta Ads Manager: 2,482 conversations at $0.96 each on $2,380.20 spent (January 1 to September 14). Past results do not guarantee future results.</p>
+      </div>
+
+    
+      <div class="cta-row"><p>Want results like these in your business?<span>Book a call and we will see what is possible for you.</span></p><a class="btn solid" href="#book">Book a call</a></div>
+    </section>
+  </div>
+  <div class="wrap">
+    <section class="block" id="process">
+      <div class="head"><p class="label">How we work</p><h2>Built to grow over time, not just to launch.</h2></div>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3>Understand</h3><p>We learn how your business works today and where AI can make a measurable difference.</p></div>
+        <div class="step"><span class="n">02</span><h3>Design</h3><p>We design the system: which agents, which tools, and how people stay in control.</p></div>
+        <div class="step"><span class="n">03</span><h3>Build</h3><p>We build it, test it with your team and put it into production.</p></div>
+        <div class="step"><span class="n">04</span><h3>Grow</h3><p>We measure it and improve it every month, so the value keeps growing.</p></div>
+      </div>
+    
+      <div class="cta-row"><p>The first step is a conversation.<span>30 minutes on Google Meet, no commitment.</span></p><a class="btn solid" href="#book">Book a call</a></div>
+    </section>
+
+    <section class="block" id="lines">
+      <div class="head"><p class="label">Awilabz</p><h2>One company, three ways to build the future.</h2></div>
+      <div class="lines">
+        <div class="line"><span class="dot"></span><p class="label">For businesses</p><h3>Build</h3><p>AI systems, agents, automations and software for businesses.</p><a href="#services">See services</a></div>
+        <div class="line"><span class="dot"></span><p class="label">Our own products</p><h3>Create</h3><p>Products and ventures we design, launch and grow ourselves.</p><a href="#book">Follow what we make</a></div>
+        <div class="line"><span class="dot"></span><p class="label">For everyone</p><h3>Play</h3><p>A board game that teaches anyone how a company is built.</p><a href="#book">Join the waitlist</a></div>
+      </div>
+    </section>
 
 
+
+  </div>
+
+
+  <section class="agenda bleed" id="book">
+    <div class="wrap">
+      <div class="grid">
+        <div class="side">
+          <p class="label">Book a call</p>
+          <h2>Book a 30-minute call.</h2>
+          <p>Pick a day and time that suits you. It is on Google Meet, with no commitment.</p>
+          <ul>
+            <li><i></i>We learn how your business works today.</li>
+            <li><i></i>We show you what can be automated.</li>
+            <li><i></i>We tell you honestly whether we can help.</li>
+          </ul>
+          <p class="alt">Prefer to write? Email us at <a href="mailto:contacto@awilabz.com">contacto@awilabz.com</a>.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0"><div class="cal">
+          <div class="book" id="bookcard">
+            <div class="bk-top"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#awi"/></svg><span>Awilabz</span></div>
+            <h3>Call with Awilabz</h3>
+            <dl>
+              <div><dt>Length</dt><dd>30 minutes</dd></div>
+              <div><dt>Where</dt><dd>Google Meet</dd></div>
+              <div><dt>When</dt><dd>Monday to Friday, 9 am to 5 pm (UTC−3)</dd></div>
+            </dl>
+            <div class="days" aria-hidden="true" id="days"></div>
+            <a class="btn solid" href="https://calendly.com/contacto-awilabz/call" target="_blank" rel="noopener">Pick a day and time</a>
+          </div>
+          <iframe id="cal-frame" title="Book a call with Awilabz" data-src="https://calendly.com/contacto-awilabz/call?hide_gdpr_banner=1&amp;hide_landing_page_details=1&amp;background_color=f8f6f2&amp;text_color=2a2724&amp;primary_color=2a2724" loading="lazy" hidden></iframe>
+        </div>
+        <p class="alt">Calendar not showing? <a href="https://calendly.com/contacto-awilabz/call" target="_blank" rel="noopener">Open it in a new tab</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="giant" aria-hidden="true"><div class="gw" id="giant"><svg viewBox="0 0 48 48"><use href="#awi"/></svg><span>awilabz</span></div></div>
+  <div class="wrap">
+    <footer><a class="logo" href="#top" aria-label="Awilabz, back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#awi"/></svg><span>awilabz</span></a><span>Build. Create. Play. — Architecture for the next era.</span><span>© 2026</span></footer>
+  </div>
+</main>
+<template id="page-es">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="awi" viewBox="0 0 48 48"><g transform="translate(0.5,-1)"><mask id="awi-m" maskUnits="userSpaceOnUse" x="-5" y="0" width="60" height="50"><rect x="-5" y="0" width="60" height="50" fill="#FFFFFF"/><g fill="#000000" stroke="#000000" stroke-width="2.4" stroke-linejoin="round"><polygon points="2.5,42 7.5,42 14.5,16 9.5,16"/><polygon points="9.5,16 14.5,16 21.5,42 16.5,42"/><polygon points="30.5,42 35.5,42 42.5,16 37.5,16"/></g></mask><g fill="currentColor" mask="url(#awi-m)"><polygon points="16.5,42 21.5,42 28.5,16 23.5,16"/><polygon points="23.5,16 28.5,16 35.5,42 30.5,42"/></g><g fill="currentColor"><polygon points="2.5,42 7.5,42 14.5,16 9.5,16"/><polygon points="9.5,16 14.5,16 21.5,42 16.5,42"/><polygon points="30.5,42 35.5,42 42.5,16 37.5,16"/></g><polygon class="dot-el" points="38.17,13.5 43.17,13.5 44.52,8.5 39.52,8.5" style="fill:var(--dot,#8C8678)"/></g></symbol></defs></svg>
 <div class="loader" id="loader" aria-hidden="true"><div class="lmark"><svg viewBox="0 0 48 48"><use href="#awi"/></svg><span class="lcount" id="lcount">000</span></div></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -401,6 +610,7 @@ header.nav.hide{transform:translateY(-100%)}
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#automatizaciones">Automatizaciones</a></li>
       <li><a href="#casos">Casos</a></li>
+      <li class="lang"><button type="button" data-set-lang="en" aria-label="View in English">EN</button></li>
       <li><a class="cta" href="#agenda">Hablemos</a></li>
     </ul></nav>
   </div>
@@ -569,10 +779,44 @@ header.nav.hide{transform:translateY(-100%)}
     <footer><a class="logo" href="#top" aria-label="Awilabz, volver arriba"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#awi"/></svg><span>awilabz</span></a><span>Construir. Crear. Jugar. — Arquitectura para la próxima era.</span><span>© 2026</span></footer>
   </div>
 </main>
-
+</template>
 <script>
+/* Se muestra el inglés tal cual; si toca español, se reemplaza antes de que corra el resto. */
 (() => {
-  const flows = {
+  const tpl = document.getElementById('page-es'), me = document.currentScript;
+  if (window.AWI_LANG === 'es') {
+    while (document.body.firstChild !== tpl) document.body.firstChild.remove();
+    document.body.insertBefore(document.importNode(tpl.content, true), tpl);
+    document.title = 'Awilabz · Tu socio en inteligencia artificial';
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach(m => m.content = 'Creamos bots, automatizaciones y sistemas de inteligencia artificial a medida para empresas. Somos tu socio estratégico: lo armamos y nos ocupamos de que funcione.');
+    document.documentElement.classList.remove('lang-wait');
+  }
+  /* Cambiar de idioma: se recuerda la elección y se vuelve a la misma altura de la página. */
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => {
+    const next = b.dataset.setLang, url = new URL(location.href);
+    try {
+      localStorage.setItem('awi-lang', next);
+      sessionStorage.setItem('awi-scroll', scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+    } catch (e) {}
+    url.searchParams.set('lang', next); url.hash = '';
+    location.replace(url);
+  }));
+  addEventListener('load', () => {
+    let r = null; try { r = sessionStorage.getItem('awi-scroll'); sessionStorage.removeItem('awi-scroll'); } catch (e) {}
+    if (r !== null) scrollTo({ top: r * (document.documentElement.scrollHeight - innerHeight), behavior: 'instant' });
+  });
+})();
+</script>
+<script>
+/* PUBLIC DEMO: paste the demo's address here, e.g. 'https://demo.awilabz.com'.
+   While it is empty, every "Try the demo" button points to the booking section. */
+const DEMO_URL = '';
+if (DEMO_URL) document.querySelectorAll('[data-demo]').forEach(a => { a.href = DEMO_URL; a.target = '_blank'; a.rel = 'noopener'; });
+/* Public site with no demo address yet: hide the demo until there is one. Local previews still show it. */
+else if (/(^|\.)awilabz\.com$/.test(location.hostname)) document.querySelectorAll('#demo, [data-demo], a[href="#demo"]').forEach(e => (e.closest('nav li') || e).remove());
+
+(() => {
+  const flows = window.AWI_LANG === 'es' ? {
     ventas: { before: 'Antes: consultas sin responder fuera de horario.', after: 'Después: cada consulta recibe respuesta y seguimiento.', nodes: [
       ['ENTRA', 'Llega una consulta por WhatsApp', 'A cualquier hora, desde cualquier canal.'],
       ['ENTIENDE', 'Un agente la entiende', 'Detecta qué producto busca y qué necesita.'],
@@ -593,6 +837,27 @@ header.nav.hide{transform:translateY(-100%)}
       ['ANALIZA', 'Un agente los analiza', 'Detecta cambios, alertas y oportunidades.'],
       ['ESCRIBE', 'Arma el reporte', 'Claro y en lenguaje simple.'],
       ['ENVÍA', 'Lo envía al equipo', 'Por mail o WhatsApp, el día que elijas.']] },
+  } : {
+    ventas: { before: 'Before: inquiries left unanswered after hours.', after: 'After: every inquiry gets a reply and a follow-up.', nodes: [
+      ['IN', 'An inquiry arrives on WhatsApp', 'At any hour, from any channel.'],
+      ['UNDERSTAND', 'An agent reads it', 'It works out which product they want and what they need.'],
+      ['REPLY', 'It replies with a quote', 'With up-to-date prices and stock from your system.'],
+      ['LOG', 'It goes into your CRM', 'And the rep gets the lead ready to close.']] },
+    atencion: { before: 'Before: the same questions, answered by hand every day.', after: 'After: the team only handles the cases that need a person.', nodes: [
+      ['IN', 'A customer asks about their order', 'On WhatsApp, Instagram or email.'],
+      ['LOOK UP', 'The agent finds the order', 'In your ERP or online store.'],
+      ['REPLY', 'It replies with the status', 'In seconds, in your brand\'s voice.'],
+      ['HAND OFF', 'If something is wrong, it flags it', 'And passes the conversation to a person on the team.']] },
+    admin: { before: 'Before: invoices and receipts entered one by one.', after: 'After: entry is automatic and you only review exceptions.', nodes: [
+      ['IN', 'An invoice arrives by email', 'As a PDF, photo or attachment.'],
+      ['READ', 'AI extracts the data', 'Vendor, amounts, dates and taxes.'],
+      ['ENTER', 'It goes into your system', 'Spreadsheet, ERP or accounting software.'],
+      ['NOTIFY', 'You get a summary', 'With whatever needs approval.']] },
+    ops: { before: 'Before: reports put together by hand every week.', after: 'After: the report shows up on its own, every Monday.', nodes: [
+      ['GATHER', 'It pulls data from several sources', 'Sales, stock, orders and spreadsheets.'],
+      ['ANALYZE', 'An agent analyzes it', 'It spots changes, alerts and opportunities.'],
+      ['WRITE', 'It writes the report', 'Clear and in plain language.'],
+      ['SEND', 'It sends it to the team', 'By email or WhatsApp, on the day you choose.']] },
   };
   const tabs = { 't-ventas': 'ventas', 't-atencion': 'atencion', 't-admin': 'admin', 't-ops': 'ops' };
   const nodesEl = document.getElementById('nodes'), pulse = document.getElementById('pulse');
@@ -622,10 +887,10 @@ header.nav.hide{transform:translateY(-100%)}
 /* Booking: inline Calendly only on the real site; the claude.ai preview blocks other sites' frames */
 (() => {
   const host = location.hostname, live = /(^|\.)awilabz\.com$/.test(host) || host === 'localhost' || host === '127.0.0.1';
-  const f = document.getElementById('cal-frame'), book = document.getElementById('book');
+  const f = document.getElementById('cal-frame'), book = document.getElementById('bookcard');
   if (live && f) { f.src = f.dataset.src; f.hidden = false; book.hidden = true; return; }
   const days = document.getElementById('days'); if (!days) return;
-  const fmt = new Intl.DateTimeFormat('es-AR', { weekday: 'short' }); const d = new Date(); let n = 0;
+  const fmt = new Intl.DateTimeFormat(window.AWI_LANG === 'es' ? 'es-AR' : 'en-US', { weekday: 'short' }); const d = new Date(); let n = 0;
   while (n < 5) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w === 0 || w === 6) continue;
     const s = document.createElement('span'); s.innerHTML = fmt.format(d).replace('.', '') + '<b>' + d.getDate() + '</b>'; days.appendChild(s); n++; }
 })();
@@ -727,14 +992,14 @@ header.nav.hide{transform:translateY(-100%)}
   gsap.from('.tabs button', { y: 16, opacity: 0, duration: .8, ease: P, stagger: .06, scrollTrigger: { trigger: '.tabs', start: 'top 90%' } });
 
   /* Case: count-up figures, image wipes, bars that grow */
-  const fmt = n => '$' + Math.round(n).toLocaleString('es-AR');
+  const fmt = n => '$' + Math.round(n).toLocaleString(window.AWI_LANG === 'es' ? 'es-AR' : 'en-US');
   gsap.utils.toArray('.period .v').forEach(el => {
     const target = +el.textContent.replace(/\D/g, ''), o = { v: 0 };
     ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => gsap.to(o, { v: target, duration: 2, ease: 'power2.out', onUpdate: () => el.textContent = fmt(o.v) }) });
   });
   gsap.utils.toArray('.count').forEach(el => {
     const to = +el.dataset.to, pre = el.dataset.pre || '', o = { v: 0 };
-    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => gsap.to(o, { v: to, duration: 1.8, ease: 'power2.out', onUpdate: () => el.textContent = pre + Math.round(o.v).toLocaleString('es-AR') }) });
+    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => gsap.to(o, { v: to, duration: 1.8, ease: 'power2.out', onUpdate: () => el.textContent = pre + Math.round(o.v).toLocaleString(window.AWI_LANG === 'es' ? 'es-AR' : 'en-US') }) });
   });
   const d = document.querySelector('.delta b');
   if (d) { const o = { v: 0 }; ScrollTrigger.create({ trigger: d, start: 'top 85%', once: true, onEnter: () => gsap.to(o, { v: 78, duration: 2, ease: 'power2.out', onUpdate: () => d.textContent = '+' + Math.round(o.v) + '%' }) }); }
